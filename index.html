@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>JS Padaria &amp; Confeitaria · Ourinhos</title>
+<meta name="description" content="Bolos, doces, pães e salgados em Ourinhos. Monte o pedido e envie pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--ameixa:#3f1a4f;--noite:#2a0f36;--lilas:#8a4fa0;--lilas-c:#e7d6ee;--sol:#f2c230;--folha:#6aa83a;--choc:#3a1d14;--renda:#fffdf8;--creme:#f8f1e6;--tx:#2b1a22;--m:clamp(20px,5vw,64px)}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}html{scroll-behavior:smooth}
+body{font-family:Quicksand,system-ui,sans-serif;font-weight:500;color:var(--tx);background:var(--creme);line-height:1.5;font-size:17px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:'Bree Serif',serif;font-weight:400;line-height:1.05}
+a{color:inherit}
+.w{padding:clamp(56px,9vw,110px) var(--m);position:relative}
+.in{max-width:1180px;margin:0 auto}
+.rot{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:14px;display:block}
+h2{font-size:clamp(2.1rem,6vw,3.8rem);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--sol);color:var(--noite);border:2px solid var(--sol);font-size:1rem}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btn.mini{min-height:44px;padding:0 18px;font-size:.92rem;background:var(--ameixa);color:#fff;border-color:var(--ameixa)}
+/* renda: borda em festão */
+.renda-b::after,.renda-t::before{content:"";position:absolute;left:0;right:0;height:22px;background:radial-gradient(circle at 14px 0,var(--c) 13px,transparent 14px) 0 0/28px 22px repeat-x;pointer-events:none}
+.renda-b::after{bottom:-21px;z-index:2}
+.renda-t::before{top:-1px;transform:scaleY(-1);z-index:2}
+/* topo */
+.topo{background:var(--ameixa);color:#fff;--c:var(--ameixa);display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+.topo .foto{aspect-ratio:4/3;overflow:hidden;background:var(--noite)}
+.topo .foto img{width:100%;height:100%;object-fit:cover}
+.topo .tx{padding:34px var(--m) 70px}
+.marca{font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sol);margin-bottom:14px;display:block}
+.topo h1{font-size:clamp(2.7rem,12vw,5.6rem);margin-bottom:18px}
+.topo h1 em{font-style:normal;color:var(--sol)}
+.topo p{max-width:30ch;font-size:1.12rem;margin-bottom:26px;color:#f0e4f4}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+@media(min-width:900px){.topo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(760px,100vh)}.topo .tx{align-self:center;padding:80px var(--m) 100px;order:1}.topo .foto{order:2;aspect-ratio:auto;min-height:100%}}
+.nota{background:var(--sol);color:var(--noite);padding:34px var(--m);display:flex;gap:18px 40px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
+.nota b{font-family:'Bree Serif';font-size:clamp(2.6rem,9vw,3.8rem);line-height:1}
+.nota span{font-weight:700;max-width:26ch}
+/* vitrine */
+.vit{background:var(--renda)}
+.vit .rot{color:var(--lilas)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.card{background:#fff;border:2px solid var(--ameixa);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .pic{aspect-ratio:4/5;background:var(--lilas-c)}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.cb{padding:14px 14px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:1.25rem;color:var(--ameixa)}.cb p{font-size:.92rem;flex:1}
+.card:last-child:nth-child(odd){grid-column:1/-1}.card:last-child:nth-child(odd) .pic{aspect-ratio:16/10}
+@media(min-width:900px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.card{grid-column:span 2}.card:nth-child(4),.card:nth-child(5){grid-column:span 3}.card:nth-child(4) .pic,.card:nth-child(5) .pic{aspect-ratio:16/11}.card:last-child:nth-child(odd){grid-column:span 3}}
+/* casa */
+.casa{background:var(--choc);color:#fff;--c:var(--choc)}
+.casa .rot{color:var(--sol)}
+.casa .cols{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+.casa .pic img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.casa p{max-width:46ch;margin-bottom:16px;color:#f1e4dc}
+.frase{font-family:'Bree Serif';font-size:clamp(1.5rem,4.6vw,2.3rem);line-height:1.25;margin:26px 0 0;color:#fff}
+@media(min-width:900px){.casa .cols{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:60px}}
+/* galeria */
+.gal{background:var(--lilas-c);--c:var(--lilas-c)}
+.gal .rot{color:var(--ameixa)}
+.mosaico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.mosaico .pic{border-radius:12px;overflow:hidden;aspect-ratio:1}
+.mosaico .pic img{width:100%;height:100%;object-fit:cover}
+.mosaico .g{grid-column:1/-1}.mosaico .g .pic{aspect-ratio:16/10}
+@media(min-width:900px){.mosaico{grid-template-columns:repeat(4,minmax(0,1fr))}.mosaico .g{grid-column:span 2}.mosaico .g .pic{aspect-ratio:16/10}}
+/* depoimentos */
+.dep{background:var(--ameixa);color:#fff;--c:var(--ameixa)}
+.dep .rot{color:var(--sol)}
+.dep blockquote{background:var(--renda);color:var(--tx);border-radius:14px;padding:26px 24px;margin-top:18px;max-width:640px}
+.dep blockquote p{font-size:1.2rem;margin-bottom:12px}
+.dep cite{font-style:normal;font-weight:700;color:var(--ameixa);font-size:.92rem}
+.est{color:#b98300;letter-spacing:.1em;display:block;margin-bottom:8px}
+.dep .l{display:grid;gap:0}
+@media(min-width:900px){.dep .l{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}}
+/* pedido */
+.ped{background:var(--renda)}
+.ped .rot{color:var(--lilas)}
+form[data-pedido]{background:var(--sol);border-radius:18px;padding:clamp(22px,4vw,40px);margin-top:26px;max-width:760px;color:var(--noite)}
+fieldset{border:0;padding:0;margin-bottom:18px}legend{font-family:'Bree Serif';font-size:1.5rem;margin-bottom:12px}
+fieldset{display:flex;flex-wrap:wrap;gap:10px}legend{width:100%}
+form label:has(input[type=checkbox]){background:#fff;border:2px solid var(--ameixa);border-radius:999px;padding:10px 18px;display:inline-flex;align-items:center;font-weight:700}
+form label:has(input[type=checkbox]:checked){background:var(--ameixa);color:#fff}
+form label:has(:focus-visible){outline:3px solid var(--noite);outline-offset:2px}
+form>label{display:block;font-weight:700;margin-bottom:6px}
+form input[type=text]{border:2px solid var(--ameixa);border-radius:10px;padding:0 14px;background:#fff;font-family:inherit;margin-bottom:16px}
+[data-msg]{background:rgba(255,255,255,.65);border-radius:10px;padding:14px;margin-bottom:16px;font-size:.98rem}
+form .btn{background:var(--ameixa);color:#fff;border-color:var(--ameixa);width:100%}
+/* duvidas */
+.duv{background:var(--creme)}
+.duv .rot{color:var(--lilas)}
+details{border-bottom:2px solid var(--ameixa);max-width:760px}
+summary{font-weight:700;font-size:1.1rem;color:var(--ameixa);padding:6px 0}
+details p{padding:0 0 18px;max-width:60ch}
+/* horario */
+.hor{background:var(--noite);color:#fff;--c:var(--noite)}
+.hor .rot{color:var(--sol)}
+.hor .cols{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+.hor ul{list-style:none;padding:0;max-width:420px}
+.hor li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.hor address{font-style:normal;font-size:1.15rem;margin-bottom:22px}
+@media(min-width:900px){.hor .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{background:var(--noite);color:#cdb7d6;padding:26px var(--m) 110px;font-size:.88rem;text-align:center;border-top:1px solid rgba(255,255,255,.15)}
+.fixo{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;transform:translateY(170%);transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.fixo.on{transform:none}
+@media(min-width:900px){.fixo{left:auto;width:260px}}
+</style></head><body>
+<header class="topo renda-b" id="topo">
+ <div class="tx">
+  <span class="marca" data-abre="0">Padaria e confeitaria · Ourinhos</span>
+  <h1 data-abre="1">JS Padaria <em>&amp;</em> Confeitaria</h1>
+  <p data-abre="2">Bolos de festa, brigadeiros, bolos de forma, pães e salgados. Escolha e peça pelo WhatsApp.</p>
+  <div class="acoes" data-abre="3" data-cta-topo><a data-btn class="btn" href="#pedido">Montar meu pedido</a><a data-btn class="btn ghost" href="#vitrine">Ver a vitrine</a></div>
+ </div>
+ <div class="foto"><img src="img/hero.jpg" alt="Bolos da JS Padaria sobre o balcão" width="1600" height="900" fetchpriority="high"></div>
+</header>
+<div class="nota"><b>4,7</b><span>nota no Google, com 158 avaliações</span></div>
+<section class="w vit" id="vitrine"><div class="in">
+ <span class="rot">Da vitrine</span><h2>O que tem na casa</h2><p>Toque em um item para pedir. Os valores a gente passa na conversa.</p>
+ <div class="grid"><article class="card" data-entra="foto"><div class="pic"><img src="img/girassol.jpg" alt="Bolo de girassóis" loading="lazy" width="900" height="1100"></div><div class="cb"><h3>Bolo de girassóis</h3><p>Chantilly amarelo com girassóis e borda verde.</p><a data-btn class="btn mini" href="https://wa.me/5514996496746?text=Oi%2C%20JS%20Padaria%21%20Vim%20pelo%20site%20e%20quero%20pedir%3A%20Bolo%20de%20girass%C3%B3is.%20Quais%20as%20op%C3%A7%C3%B5es%20e%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a></div></article><article class="card" data-entra="foto"><div class="pic"><img src="img/rosas.jpg" alt="Bolo de rosas" loading="lazy" width="900" height="1100"></div><div class="cb"><h3>Bolo de rosas</h3><p>Chantilly branco com rosinhas vermelhas e babado de creme na base.</p><a data-btn class="btn mini" href="https://wa.me/5514996496746?text=Oi%2C%20JS%20Padaria%21%20Vim%20pelo%20site%20e%20quero%20pedir%3A%20Bolo%20de%20rosas.%20Quais%20as%20op%C3%A7%C3%B5es%20e%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a></div></article><article class="card" data-entra="foto"><div class="pic"><img src="img/colorido.jpg" alt="Bolo colorido" loading="lazy" width="900" height="1100"></div><div class="cb"><h3>Bolo colorido</h3><p>Camadas azul, rosa e amarela com cobertura crocante por cima.</p><a data-btn class="btn mini" href="https://wa.me/5514996496746?text=Oi%2C%20JS%20Padaria%21%20Vim%20pelo%20site%20e%20quero%20pedir%3A%20Bolo%20colorido.%20Quais%20as%20op%C3%A7%C3%B5es%20e%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a></div></article><article class="card" data-entra="foto"><div class="pic"><img src="img/brigadeiro.jpg" alt="Brigadeiros" loading="lazy" width="900" height="1100"></div><div class="cb"><h3>Brigadeiros</h3><p>Em forminha roxa com papel rendado, prontos para a mesa.</p><a data-btn class="btn mini" href="https://wa.me/5514996496746?text=Oi%2C%20JS%20Padaria%21%20Vim%20pelo%20site%20e%20quero%20pedir%3A%20Brigadeiros.%20Quais%20as%20op%C3%A7%C3%B5es%20e%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a></div></article><article class="card" data-entra="foto"><div class="pic"><img src="img/forma.jpg" alt="Bolos de forma" loading="lazy" width="900" height="1100"></div><div class="cb"><h3>Bolos de forma</h3><p>Bolos fofos de chocolate e de massa clara, direto da vitrine.</p><a data-btn class="btn mini" href="https://wa.me/5514996496746?text=Oi%2C%20JS%20Padaria%21%20Vim%20pelo%20site%20e%20quero%20pedir%3A%20Bolos%20de%20forma.%20Quais%20as%20op%C3%A7%C3%B5es%20e%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a></div></article></div></div></section>
+<section class="w casa renda-t renda-b" id="casa"><div class="in cols">
+ <div data-entra="foto"><div class="pic"><img src="img/loja.jpg" alt="Balcão e vitrine de doces da JS Padaria" width="1200" height="900" loading="lazy"></div></div>
+ <div><span class="rot">A casa</span><h2>Padaria de bairro, no Jardim das Paineiras</h2>
+ <p>Balcão com doces, salgados e pães, vitrine de bolos e atendimento no balcão, na R. Irineu Pereira da Silva, 776.</p>
+ <p class="frase" data-palavras>Quem passa por aqui compra pães, frios e bolo de aniversário no mesmo lugar.</p></div></div></section>
+<section class="w gal renda-b" id="galeria"><div class="in"><span class="rot">Galeria</span><h2>Um pouco do que sai daqui</h2>
+ <div class="mosaico">
+  <div class="g" data-entra="foto"><div class="pic"><img src="img/g1.jpg" alt="Bolos no balcão" width="1600" height="1000" loading="lazy"></div></div>
+  <div data-entra="foto"><div class="pic"><img src="img/g2.jpg" alt="Brigadeiros em forminhas" width="900" height="900" loading="lazy"></div></div>
+  <div data-entra="foto"><div class="pic"><img src="img/g3.jpg" alt="Bolo colorido" width="900" height="900" loading="lazy"></div></div>
+  <div data-entra="foto"><div class="pic"><img src="img/g4.jpg" alt="Salgados na bancada" width="900" height="900" loading="lazy"></div></div>
+  <div data-entra="foto"><div class="pic"><img src="img/g5.jpg" alt="Vitrine de doces" width="900" height="900" loading="lazy"></div></div>
+  <div class="g" data-entra="foto"><div class="pic"><img src="img/g6.jpg" alt="Prateleiras da padaria" width="1600" height="1000" loading="lazy"></div></div>
+ </div></div></section>
+<section class="w dep renda-b" id="depoimentos"><div class="in"><span class="rot">No Google</span><h2>Quem deu 5 estrelas</h2>
+ <div class="l">
+ <blockquote data-entra="sobe"><span class="est" aria-label="5 estrelas">★★★★★</span><p>“Simplesmente incrível, o atendimento, os produtos e inclusive o preço. Super recomendo !”</p><cite>Beatriz C. · no Google</cite></blockquote>
+ <blockquote data-entra="sobe"><span class="est" aria-label="5 estrelas">★★★★★</span><p>“Excelente lugar. ambiente muito agradável e funcionários muito atenciosos. Compro pães e frios lá todos os dias.”</p><cite>Francielle F. · no Google</cite></blockquote>
+ </div></div></section>
+<section class="w ped" id="pedido"><div class="in"><span class="rot">Pedido</span><h2>Monte o seu pedido</h2><p>Marque o que você quer e a mensagem sai pronta no WhatsApp.</p>
+<form data-pedido="5514996496746" data-oi="Oi, JS Padaria! Vim pelo site e quero" data-verbo="pedir" data-vazio="fazer um pedido" data-fim="Quais as opções e o valor?">
+ <fieldset><legend>O que vai hoje?</legend><label><input type="checkbox" value="bolo de aniversário" checked>bolo de aniversário</label><label><input type="checkbox" value="bolo colorido">bolo colorido</label><label><input type="checkbox" value="brigadeiros">brigadeiros</label><label><input type="checkbox" value="bolos de forma">bolos de forma</label><label><input type="checkbox" value="pães">pães</label><label><input type="checkbox" value="salgados">salgados</label></fieldset>
+ <label for="det">Algum detalhe? (opcional)</label><input id="det" type="text" maxlength="160" placeholder="Para quando, para quantas pessoas">
+ <p data-msg aria-live="polite">Oi, JS Padaria! Vim pelo site e quero fazer um pedido.</p>
+ <a data-btn data-envia class="btn" href="https://wa.me/5514996496746?text=Oi%2C%20JS%20Padaria%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Enviar no WhatsApp</a>
+</form></div></section>
+<section class="w duv" id="duvidas"><div class="in"><span class="rot">Dúvidas</span><h2>Perguntas rápidas</h2>
+ <details><summary>Como faço o pedido?</summary><p>Monte o pedido aqui no site e envie pelo WhatsApp (14) 99649-6746. A mensagem já vai pronta.</p></details>
+ <details><summary>Quanto custa?</summary><p>Os valores a gente passa na conversa, de acordo com o que você escolher.</p></details>
+ <details><summary>Qual o horário?</summary><p>De segunda a sábado, das 6h às 20h. Domingo, das 6h às 12h.</p></details>
+ <details><summary>Fazem entrega?</summary><p>Pergunte no WhatsApp.</p></details>
+ <details><summary>Onde fica?</summary><p>R. Irineu Pereira da Silva, 776, Jardim das Paineiras, Ourinhos - SP.</p></details>
+ <details><summary>Faz bolo sob encomenda?</summary><p>Pergunte no WhatsApp, passando o que você tem em mente e para quando.</p></details>
+</div></section>
+<section class="w hor renda-t" id="horario"><div class="in cols">
+ <div><span class="rot">Onde e quando</span><h2>Venha buscar o seu</h2><address>R. Irineu Pereira da Silva, 776<br>Jardim das Paineiras, Ourinhos - SP<br>CEP 19910-200</address>
+ <div class="acoes"><a data-btn class="btn" href="https://wa.me/5514996496746?text=Oi%2C%20JS%20Padaria%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Chamar no WhatsApp</a><a data-btn class="btn ghost" href="https://maps.google.com/?cid=928970715351892760" target="_blank" rel="noopener">Abrir no mapa</a></div></div>
+ <ul><li><span>Segunda a sexta</span><b>6h – 20h</b></li><li><span>Sábado</span><b>6h – 20h</b></li><li><span>Domingo</span><b>6h – 12h</b></li></ul>
+</div></section>
+<footer>JS Padaria &amp; Confeitaria · Ourinhos-SP · (14) 99649-6746</footer>
+<a data-btn class="btn fixo" id="fixo" href="https://wa.me/5514996496746?text=Oi%2C%20JS%20Padaria%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+<script>(function(){var f=document.getElementById('fixo');function s(){f.classList.toggle('on',scrollY>700)}addEventListener('scroll',s,{passive:true});s()})()</script>
+<script src="kit.js" defer></script>
+</body></html>
